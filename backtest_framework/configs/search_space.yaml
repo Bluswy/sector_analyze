@@ -1,0 +1,218 @@
+meta:
+  market: A
+  objective: ann_return_net
+  primary_priority: return
+  hard_constraints:
+    max_cost_share: 0.50
+    max_drawdown: 0.45
+    min_worst_month_return: -0.12
+
+data:
+  db_path: data/sector_monitor.db
+  market: A
+  min_history_days: 120
+  signal_price_lookback_days: 240
+  use_config_whitelist: true
+
+backtest:
+  short:
+    frequency: weekly
+    line_type: short
+    random_samples: 800
+    local_refine_samples: 160
+    top_k_refine_seed: 24
+    turnover_cap_range: [0.60, 1.00]
+    max_single_weight_range: [0.18, 0.25]
+    min_weight_range: [0.03, 0.05]
+    n_holdings_range: [8, 20]
+    q_buy_sp_range: [0.05, 0.25]
+    q_hold_sp_range: [0.30, 0.60]
+    q_sell_sp_range: [0.55, 0.80]
+    q_crowd_sp_range: [0.85, 0.92]
+    q_crowd_chg_sp_range: [0.05, 0.12]
+    q_risk_sp_range: [0.70, 0.90]
+    a1_range: [0.10, 0.35]
+    a2_range: [0.05, 0.20]
+
+  long_biweekly:
+    frequency: biweekly
+    line_type: long
+    random_samples: 800
+    local_refine_samples: 160
+    top_k_refine_seed: 24
+    turnover_cap_range: [0.60, 1.00]
+    max_single_weight_range: [0.18, 0.25]
+    min_weight_range: [0.03, 0.05]
+    n_holdings_range: [10, 30]
+    q_buy_lp_range: [0.10, 0.35]
+    q_hold_lp_range: [0.35, 0.70]
+    q_sell_lp_range: [0.55, 0.85]
+    q_crowd_lp_range: [0.88, 0.95]
+    q_risk_lp_range: [0.72, 0.90]
+    b1_range: [0.05, 0.25]
+    b2_range: [0.00, 0.12]
+    min_hold_periods_range: [1, 2]
+    start_mix_lp_range: [0.20, 0.55]
+    q_start_min_lp_range: [0.52, 0.80]
+    q_start_gate_lp_range: [0.34, 0.84]
+    q_keep_min_lp_range: [0.30, 0.65]
+    start_weight_boost_lp_range: [0.10, 0.55]
+    w_start_lp_chg_range: [0.10, 0.45]
+    w_start_lp_accel_range: [0.05, 0.40]
+    w_start_f2_chg_range: [0.05, 0.35]
+    w_start_f3_chg_range: [0.05, 0.30]
+    w_start_f4_chg_range: [0.03, 0.22]
+    w_start_leader_f4_chg_lp_range: [0.05, 0.30]
+    w_start_leader_streak_chg_lp_range: [0.04, 0.25]
+    w_keep_leader_f4_lp_range: [0.05, 0.25]
+    w_keep_leader_pos_lp_range: [0.03, 0.20]
+    w_keep_consistency_lp_range: [0.03, 0.20]
+    w_keep_sustain_lp_range: [0.03, 0.20]
+    w_keep_valuation_lp_range: [0.02, 0.16]
+    q_obs_start_lp_range: [0.45, 0.80]
+    q_obs_gate_lp_range: [0.40, 0.90]
+    obs_ttl_periods_lp_range: [2, 6]
+    confirm_streak_need_lp_range: [1, 3]
+    q_confirm_keep_lp_range: [0.50, 0.85]
+    q_confirm_leader_chg_lp_range: [0.45, 0.85]
+    q_confirm_leader_pos_lp_range: [0.40, 0.85]
+    q_confirm_breadth_lp_range: [0.40, 0.85]
+    q_consistency_min_lp_range: [0.35, 0.80]
+    q_sustain_min_lp_range: [0.35, 0.80]
+    q_valuation_min_lp_range: [0.20, 0.75]
+    add_weight_step_lp_range: [0.03, 0.15]
+    add_max_layers_lp_range: [1, 4]
+    q_add_keep_slope_lp_range: [0.01, 0.20]
+    q_add_leader_chg_lp_range: [0.40, 0.90]
+    q_soft_derisk_keep_lp_range: [0.30, 0.65]
+    q_soft_derisk_breadth_lp_range: [0.25, 0.65]
+    q_soft_derisk_crowd_chg_lp_range: [0.03, 0.18]
+    q_hard_exit_keep_lp_range: [0.10, 0.45]
+    q_hard_exit_leader_chg_lp_range: [0.08, 0.45]
+    q_hard_exit_risk_lp_range: [0.75, 0.98]
+    recover_streak_need_lp_range: [1, 3]
+    derisk_ttl_periods_lp_range: [2, 8]
+    derisk_weight_scale_lp_range: [0.20, 0.70]
+    q_leader_f4_min_lp_range: [0.42, 0.78]
+    q_leader_chg_min_lp_range: [0.45, 0.82]
+    q_leader_pos_min_lp_range: [0.35, 0.80]
+    q_leader_cov_min_lp_range: [0.25, 0.70]
+    q_leader_sell_chg_lp_range: [0.08, 0.45]
+    q_leader_sell_pos_lp_range: [0.10, 0.55]
+
+  long_monthly:
+    frequency: monthly
+    line_type: long
+    random_samples: 800
+    local_refine_samples: 160
+    top_k_refine_seed: 24
+    turnover_cap_range: [0.60, 1.00]
+    max_single_weight_range: [0.18, 0.25]
+    min_weight_range: [0.03, 0.05]
+    n_holdings_range: [10, 30]
+    q_buy_lp_range: [0.10, 0.35]
+    q_hold_lp_range: [0.35, 0.70]
+    q_sell_lp_range: [0.55, 0.85]
+    q_crowd_lp_range: [0.88, 0.95]
+    q_risk_lp_range: [0.72, 0.90]
+    b1_range: [0.05, 0.25]
+    b2_range: [0.00, 0.12]
+    min_hold_periods_range: [1, 2]
+    start_mix_lp_range: [0.20, 0.55]
+    q_start_min_lp_range: [0.52, 0.80]
+    q_start_gate_lp_range: [0.34, 0.84]
+    q_keep_min_lp_range: [0.30, 0.65]
+    start_weight_boost_lp_range: [0.10, 0.55]
+    w_start_lp_chg_range: [0.10, 0.45]
+    w_start_lp_accel_range: [0.05, 0.40]
+    w_start_f2_chg_range: [0.05, 0.35]
+    w_start_f3_chg_range: [0.05, 0.30]
+    w_start_f4_chg_range: [0.03, 0.22]
+    w_start_leader_f4_chg_lp_range: [0.05, 0.30]
+    w_start_leader_streak_chg_lp_range: [0.04, 0.25]
+    w_keep_leader_f4_lp_range: [0.05, 0.25]
+    w_keep_leader_pos_lp_range: [0.03, 0.20]
+    w_keep_consistency_lp_range: [0.03, 0.20]
+    w_keep_sustain_lp_range: [0.03, 0.20]
+    w_keep_valuation_lp_range: [0.02, 0.16]
+    q_obs_start_lp_range: [0.45, 0.80]
+    q_obs_gate_lp_range: [0.40, 0.90]
+    obs_ttl_periods_lp_range: [2, 6]
+    confirm_streak_need_lp_range: [1, 3]
+    q_confirm_keep_lp_range: [0.50, 0.85]
+    q_confirm_leader_chg_lp_range: [0.45, 0.85]
+    q_confirm_leader_pos_lp_range: [0.40, 0.85]
+    q_confirm_breadth_lp_range: [0.40, 0.85]
+    q_consistency_min_lp_range: [0.35, 0.80]
+    q_sustain_min_lp_range: [0.35, 0.80]
+    q_valuation_min_lp_range: [0.20, 0.75]
+    add_weight_step_lp_range: [0.03, 0.15]
+    add_max_layers_lp_range: [1, 4]
+    q_add_keep_slope_lp_range: [0.01, 0.20]
+    q_add_leader_chg_lp_range: [0.40, 0.90]
+    q_soft_derisk_keep_lp_range: [0.30, 0.65]
+    q_soft_derisk_breadth_lp_range: [0.25, 0.65]
+    q_soft_derisk_crowd_chg_lp_range: [0.03, 0.18]
+    q_hard_exit_keep_lp_range: [0.10, 0.45]
+    q_hard_exit_leader_chg_lp_range: [0.08, 0.45]
+    q_hard_exit_risk_lp_range: [0.75, 0.98]
+    recover_streak_need_lp_range: [1, 3]
+    derisk_ttl_periods_lp_range: [2, 8]
+    derisk_weight_scale_lp_range: [0.20, 0.70]
+    q_leader_f4_min_lp_range: [0.42, 0.78]
+    q_leader_chg_min_lp_range: [0.45, 0.82]
+    q_leader_pos_min_lp_range: [0.35, 0.80]
+    q_leader_cov_min_lp_range: [0.25, 0.70]
+    q_leader_sell_chg_lp_range: [0.08, 0.45]
+    q_leader_sell_pos_lp_range: [0.10, 0.55]
+
+optimization:
+  parallel:
+    enabled: true
+    workers: 8
+  stage1:
+    top_frac: 0.10
+  stage2_tpe:
+    iterations: 200
+    warm_start_top_n: 40
+    candidates_per_iter: 24
+    gamma: 0.25
+  stage3:
+    candidate_count: 30
+  stage4:
+    pressure_test_top_n: 8
+  objective_penalty:
+    lambda_cost_share: 1.0
+    mu_maxdd: 1.0
+    dd_cap: 0.40
+  trend_objective:
+    weight_capture: 0.22
+    weight_false_start: 0.28
+    weight_lead: 0.10
+    weight_start_density: 0.06
+    lead_norm_days: 10
+
+cost_model:
+  base:
+    commission_bps: 3.0
+    slippage_bps: 5.0
+    stamp_tax_sell_bps: 10.0
+    execution_penalty_bps: 0.0
+  stress_1_5x:
+    commission_bps: 4.5
+    slippage_bps: 7.5
+    stamp_tax_sell_bps: 15.0
+    execution_penalty_bps: 2.0
+  stress_2x:
+    commission_bps: 6.0
+    slippage_bps: 10.0
+    stamp_tax_sell_bps: 20.0
+    execution_penalty_bps: 5.0
+
+walk_forward:
+  train_months: 36
+  test_months: 6
+  step_months: 3
+  min_train_periods: 8
+  min_test_periods: 3
+  min_step_periods: 2

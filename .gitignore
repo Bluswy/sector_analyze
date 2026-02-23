@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/
+config/config.local.yaml
+data/*.db
+backtest_framework/reports

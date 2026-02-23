@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全球行业分析</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Tektur:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-0: #070b16;
+        --bg-1: #0b1328;
+        --bg-2: #131f3c;
+        --surface: rgba(19, 30, 58, 0.62);
+        --surface-strong: rgba(20, 33, 64, 0.84);
+        --surface-soft: rgba(24, 40, 75, 0.56);
+        --text: #e7efff;
+        --text-muted: #9db0d8;
+        --line: rgba(136, 168, 232, 0.25);
+        --line-strong: rgba(136, 168, 232, 0.45);
+        --blue: #5aa3ff;
+        --cyan: #30d7c8;
+        --amber: #f5b84d;
+        --up: #39d9b8;
+        --flat: #f4c05d;
+        --down: #f07f7f;
+        --danger: #f07f7f;
+        --shadow-lg: 0 20px 50px rgba(2, 8, 22, 0.55);
+        --radius-xl: 22px;
+        --radius-lg: 16px;
+        --radius-md: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Noto Sans SC", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% -8%, rgba(76, 140, 255, 0.34), transparent 35%),
+          radial-gradient(circle at 100% 0%, rgba(34, 206, 190, 0.28), transparent 37%),
+          radial-gradient(circle at 45% 100%, rgba(245, 184, 77, 0.18), transparent 38%),
+          linear-gradient(165deg, var(--bg-0) 0%, var(--bg-1) 42%, var(--bg-2) 100%);
+      }
+
+      .app-shell {
+        width: min(1360px, calc(100% - 26px));
+        margin: 14px auto 28px;
+      }
+
+      .glass {
+        background: linear-gradient(145deg, rgba(29, 47, 88, 0.34), rgba(16, 26, 52, 0.8));
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        backdrop-filter: blur(16px) saturate(130%);
+        -webkit-backdrop-filter: blur(16px) saturate(130%);
+      }
+
+      .topbar {
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        border: 1px solid rgba(145, 197, 255, 0.45);
+        background:
+          radial-gradient(circle at 24% 20%, rgba(102, 183, 255, 0.85), transparent 40%),
+          radial-gradient(circle at 78% 80%, rgba(69, 235, 183, 0.7), transparent 42%),
+          linear-gradient(140deg, rgba(38, 71, 136, 0.92), rgba(14, 34, 72, 0.95));
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 24px rgba(45, 167, 255, 0.24);
+      }
+
+      .brand-mark svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .brand-copy h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+        font-family: "Tektur", "Noto Sans SC", sans-serif;
+      }
+
+      .brand-copy p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .pill-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(10, 20, 44, 0.76);
+        padding: 5px;
+      }
+
+      .market-btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        cursor: pointer;
+      }
+
+      .market-btn:hover {
+        color: var(--text);
+      }
+
+      .market-btn.active {
+        color: #fff;
+        border-color: rgba(112, 186, 255, 0.65);
+        background: linear-gradient(125deg, rgba(70, 145, 255, 0.58), rgba(40, 190, 177, 0.56));
+      }
+
+      .date-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(10, 21, 45, 0.84);
+        color: #c3d6fd;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 10px;
+      }
+
+      input[type="date"] {
+        border: none;
+        outline: none;
+        color: var(--text);
+        background: transparent;
+        font-family: inherit;
+        font-size: 13px;
+      }
+
+      .action-btn {
+        border: 1px solid rgba(126, 194, 255, 0.65);
+        border-radius: 12px;
+        padding: 8px 13px;
+        background: linear-gradient(130deg, rgba(79, 154, 255, 0.44), rgba(48, 215, 200, 0.38));
+        color: #f4f9ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: filter 0.2s ease;
+      }
+
+      .action-btn:hover {
+        filter: brightness(1.08);
+      }
+
+      .action-btn[disabled] {
+        opacity: 0.64;
+        cursor: not-allowed;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(96, 224, 203, 0.38);
+        background: rgba(10, 40, 40, 0.44);
+        color: #a8f9ec;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 10px;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3ee5ca;
+        box-shadow: 0 0 0 0 rgba(62, 229, 202, 0.72);
+        animation: pulse 1.8s ease-out infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(62, 229, 202, 0.72);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(62, 229, 202, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(62, 229, 202, 0);
+        }
+      }
+
+      .hero-grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .hero-main {
+        padding: 24px;
+      }
+
+      .hero-main h1 {
+        margin: 10px 0 0;
+        font-size: clamp(28px, 2.6vw, 40px);
+        line-height: 1.18;
+        font-family: "Tektur", "Noto Sans SC", sans-serif;
+      }
+
+      .hero-title .accent {
+        background: linear-gradient(90deg, #4f9cff 0%, #31d6ca 48%, #5ef26e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-main p {
+        margin: 12px 0 0;
+        color: #bbceed;
+        max-width: 700px;
+        line-height: 1.65;
+      }
+
+      .hero-meta {
+        margin: 14px 0 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(11, 24, 49, 0.82);
+        color: #cbe0ff;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .layout-main {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1.22fr;
+        gap: 12px;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .panel-header h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .subtle {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .sector-list {
+        display: grid;
+        gap: 9px;
+        max-height: 735px;
+        overflow-y: auto;
+        padding-right: 3px;
+      }
+
+      .sector-group {
+        display: grid;
+        gap: 8px;
+        padding: 6px;
+        border: 1px solid rgba(116, 145, 204, 0.25);
+        border-radius: 12px;
+        background: rgba(9, 21, 43, 0.55);
+      }
+
+      .sector-group-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #b8cdf2;
+        letter-spacing: 0.02em;
+      }
+
+      .horizon-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .horizon-btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .horizon-btn.active {
+        color: #fff;
+        border-color: rgba(112, 186, 255, 0.65);
+        background: linear-gradient(125deg, rgba(70, 145, 255, 0.58), rgba(40, 190, 177, 0.56));
+      }
+
+      .sector-list::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .sector-list::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(111, 156, 235, 0.4);
+      }
+
+      .sector-card {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(14, 28, 55, 0.82);
+        padding: 11px;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .sector-card:hover {
+        border-color: rgba(95, 170, 255, 0.7);
+      }
+
+      .sector-card.active {
+        border-color: rgba(96, 220, 198, 0.82);
+        background: rgba(18, 39, 72, 0.95);
+      }
+
+      .sector-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .sector-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #e8f4ff;
+        background: linear-gradient(90deg, #eff8ff 0%, #8dd7ff 45%, #6ff2dc 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .trend-pill,
+      .signal-pill,
+      .sentiment-pill,
+      .trade-pill,
+      .exit-pill {
+        border-radius: 999px;
+        border: 1px solid;
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+      }
+
+      .trend-up,
+      .signal-buy,
+      .sent-positive {
+        border-color: rgba(57, 217, 184, 0.52);
+        color: #7ff4dc;
+        background: rgba(21, 74, 67, 0.58);
+      }
+
+      .trend-flat,
+      .signal-watch,
+      .sent-neutral {
+        border-color: rgba(244, 192, 93, 0.52);
+        color: #ffd98b;
+        background: rgba(88, 66, 25, 0.55);
+      }
+
+      .trend-down,
+      .signal-sell,
+      .sent-negative {
+        border-color: rgba(240, 127, 127, 0.5);
+        color: #ffc3c3;
+        background: rgba(88, 39, 39, 0.58);
+      }
+
+      .trade-trade {
+        border-color: rgba(57, 217, 184, 0.52);
+        color: #7ff4dc;
+        background: rgba(21, 74, 67, 0.58);
+      }
+
+      .trade-watch {
+        border-color: rgba(244, 192, 93, 0.52);
+        color: #ffd98b;
+        background: rgba(88, 66, 25, 0.55);
+      }
+
+      .trade-avoid,
+      .exit-warn {
+        border-color: rgba(240, 127, 127, 0.5);
+        color: #ffc3c3;
+        background: rgba(88, 39, 39, 0.58);
+      }
+
+      .tag-short {
+        border-color: rgba(114, 156, 227, 0.5);
+        color: #b9cbec;
+        background: rgba(30, 47, 83, 0.8);
+      }
+
+      .tag-long {
+        border-color: rgba(244, 192, 93, 0.52);
+        color: #ffd98b;
+        background: rgba(88, 66, 25, 0.55);
+      }
+
+      .sparkline-wrap {
+        margin-top: 8px;
+        height: 52px;
+        border-radius: 10px;
+        border: 1px solid rgba(116, 145, 204, 0.3);
+        background: rgba(10, 21, 43, 0.88);
+        display: flex;
+        align-items: center;
+      }
+
+      .sparkline-wrap svg {
+        width: 100%;
+        height: 44px;
+      }
+
+      .trend-caption {
+        margin-top: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: #9ab3dc;
+        font-size: 11px;
+      }
+
+      .detail-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .detail-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .detail-metric {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(14, 29, 58, 0.82);
+        padding: 8px;
+      }
+
+      .detail-metric .name {
+        font-size: 11px;
+        color: #99b3de;
+      }
+
+      .detail-metric .val {
+        margin-top: 4px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .chart-box {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px;
+        background: radial-gradient(circle at 0% 0%, rgba(90, 163, 255, 0.2), rgba(9, 21, 44, 0.9) 42%);
+      }
+
+      .chart-box svg {
+        width: 100%;
+        height: 235px;
+      }
+
+      .chart-legend {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .legend-group {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+        color: #adbee2;
+        font-size: 12px;
+      }
+
+      .legend-token {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend-line {
+        width: 14px;
+        height: 2px;
+        border-radius: 999px;
+      }
+
+      .legend-line.main {
+        background: #5aa3ff;
+      }
+
+      .legend-line.short {
+        background: #30d7c8;
+      }
+
+      .legend-line.long {
+        background: #f5b84d;
+      }
+
+      .chart-note {
+        color: #9ab3db;
+        font-size: 11px;
+      }
+
+      .reason-list {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+        color: #bdcdef;
+        font-size: 13px;
+      }
+
+      .layout-secondary {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 12px;
+      }
+
+      .stock-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .stock-table th,
+      .stock-table td {
+        border-bottom: 1px solid rgba(120, 144, 194, 0.26);
+        padding: 8px 4px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 13px;
+      }
+
+      .stock-table th {
+        color: #a0b9e4;
+        font-size: 11px;
+      }
+
+      .return-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .return-up {
+        border-color: rgba(57, 217, 184, 0.52);
+        color: #7ff4dc;
+        background: rgba(21, 74, 67, 0.58);
+      }
+
+      .return-down {
+        border-color: rgba(240, 127, 127, 0.5);
+        color: #ffc3c3;
+        background: rgba(88, 39, 39, 0.58);
+      }
+
+      .return-flat {
+        border-color: rgba(114, 156, 227, 0.5);
+        color: #b9cbec;
+        background: rgba(30, 47, 83, 0.8);
+      }
+
+      .stock-mini {
+        margin-top: 4px;
+        width: 148px;
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid rgba(116, 145, 204, 0.3);
+        background: rgba(10, 21, 43, 0.88);
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .news-list {
+        display: grid;
+        gap: 9px;
+      }
+
+      .news-item {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(13, 27, 54, 0.86);
+        padding: 10px;
+      }
+
+      .news-item h4 {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .news-item a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .news-item a:hover {
+        text-decoration: underline;
+      }
+
+      .news-meta {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: #a3bae1;
+        font-size: 11px;
+      }
+
+      .news-summary {
+        margin-top: 8px;
+        color: #c3d2ef;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .panel-message {
+        margin-top: 8px;
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .panel-message.error {
+        color: #ffb2b2;
+      }
+
+      .retry-btn {
+        margin-left: 8px;
+        border: 1px solid rgba(124, 176, 255, 0.7);
+        border-radius: 8px;
+        background: rgba(30, 66, 121, 0.7);
+        color: #e7f0ff;
+        padding: 3px 8px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .skeleton {
+        border-radius: 11px;
+        background: linear-gradient(95deg, rgba(27, 43, 78, 0.86), rgba(40, 66, 116, 0.84), rgba(27, 43, 78, 0.86));
+        background-size: 220% 100%;
+        animation: shimmer 1.2s linear infinite;
+      }
+
+      .skeleton-row {
+        height: 72px;
+      }
+
+      @keyframes shimmer {
+        from {
+          background-position: 180% 0;
+        }
+        to {
+          background-position: -40% 0;
+        }
+      }
+
+      .footer {
+        margin-top: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(13, 25, 49, 0.78);
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        color: #adc2e9;
+        font-size: 12px;
+      }
+
+      .toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        max-width: 360px;
+        border-radius: 12px;
+        border: 1px solid rgba(110, 165, 245, 0.65);
+        background: rgba(23, 49, 91, 0.92);
+        color: #dceafe;
+        padding: 10px 12px;
+        font-size: 12px;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .toast.error {
+        border-color: rgba(240, 127, 127, 0.7);
+        background: rgba(88, 33, 33, 0.94);
+      }
+
+      .toast.success {
+        border-color: rgba(57, 217, 184, 0.65);
+        background: rgba(20, 79, 68, 0.94);
+      }
+
+      .market-btn:focus-visible,
+      .action-btn:focus-visible,
+      .retry-btn:focus-visible,
+      .sector-card:focus-visible,
+      input[type="date"]:focus-visible {
+        outline: 2px solid #72b9ff;
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 1200px) {
+        .hero-grid,
+        .layout-main,
+        .layout-secondary {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sector-list {
+          max-height: 460px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .app-shell {
+          width: calc(100% - 16px);
+          margin-top: 10px;
+          margin-bottom: 18px;
+        }
+
+        .topbar,
+        .hero-main,
+        .panel,
+        .footer {
+          padding: 12px;
+        }
+
+        .detail-metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar glass">
+        <div class="brand-wrap">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" role="presentation">
+              <circle cx="6" cy="16.5" r="1.8" fill="#DFF6FF" />
+              <circle cx="12" cy="11" r="1.8" fill="#C8EDFF" />
+              <circle cx="18.2" cy="7.2" r="1.8" fill="#AEFFE6" />
+              <path d="M6 16.5L12 11L18.2 7.2" stroke="#F2FAFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4.2 6.5V18.4H20" stroke="rgba(226,242,255,0.72)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h2>全球行业分析</h2>
+            <p>A股 / HK / US 跨市场行业监测与投资研究</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div id="marketTabs" class="pill-group" aria-label="市场切换"></div>
+          <label class="date-picker">
+            查询日期
+            <input id="dateInput" type="date" aria-label="选择查询日期" />
+          </label>
+          <button id="refreshBtn" class="action-btn" type="button">同步最新数据</button>
+          <span id="liveBadge" class="live-pill"><i class="live-dot"></i>实时连接中...</span>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="hero-main glass">
+          <h1 class="hero-title">把握行业轮动、市场命脉与<span class="accent">实时趋势</span></h1>
+          <p>
+            监控行业切换，联动核心个股与资讯，帮助你在高透明、可追溯的环境中完成研判与跟踪。
+          </p>
+          <div id="heroTradeMeta" class="hero-meta">交易日 -</div>
+        </article>
+      </section>
+
+      <section class="layout-main">
+        <article class="panel glass">
+          <div class="panel-header">
+            <h3>行业景气榜单</h3>
+            <div id="horizonTabs" class="pill-group horizon-tabs" aria-label="景气维度切换"></div>
+          </div>
+          <div id="sectorList" class="sector-list"></div>
+          <div id="sectorListMessage" class="panel-message"></div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-header">
+            <h3 id="detailTitle">行业详情</h3>
+          </div>
+          <div id="detailContainer" class="detail-grid"></div>
+          <div id="detailMessage" class="panel-message"></div>
+        </article>
+      </section>
+
+      <section class="layout-secondary">
+        <article class="panel glass">
+          <div class="panel-header">
+            <h3>行业核心个股</h3>
+            <span class="subtle">以交易信号为核心的专业描述</span>
+          </div>
+          <div id="stockContainer"></div>
+          <div id="stockMessage" class="panel-message"></div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-header">
+            <h3>相关市场资讯</h3>
+            <span class="subtle">按相关性与质量排序</span>
+          </div>
+          <div id="newsList" class="news-list"></div>
+          <div id="newsMessage" class="panel-message"></div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div>风险提示：页面内容仅用于市场研究，不构成任何投资建议。</div>
+        <div id="footerMeta">更新时间：-</div>
+      </footer>
+    </main>
+
+    <div id="globalToast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const apiBasePath = "{{ api_base_path }}";
+      const defaultMarket = "{{ default_market }}";
+      const SECTOR_LIST_LIMIT = 10;
+      const TREND_LOOKBACK_DAYS = 60;
+      const REALTIME_POLL_MS = 30000;
+      const DEFAULT_TTL_MS = 8000;
+      const REFRESH_JOB_POLL_MS = 2500;
+
+      const state = {
+        activeMarket: defaultMarket || "A",
+        activeDate: new Date().toISOString().slice(0, 10),
+        effectiveTradeDate: "",
+        marketTimezone: "",
+        marketLocalDate: "",
+        queryIsTradeDay: false,
+        usedPreviousTradeDay: false,
+        marketSectors: [],
+        activeSectorId: null,
+        sectorTrends: new Map(),
+        sectorStocks: [],
+        sectorNews: [],
+        asOfDate: "",
+        lastUpdatedAt: "",
+        cache: new Map(),
+        realtimeTimer: null,
+        refreshLocked: false,
+        refreshLockReason: "",
+        loading: {
+          sectors: false,
+          trends: false,
+          stocks: false,
+          news: false,
+          refresh: false,
+        },
+        error: {
+          sectors: "",
+          trends: "",
+          stocks: "",
+          news: "",
+        },
+        sectorHorizonTab: "short",
+      };
+
+      const dom = {
+        marketTabs: document.getElementById("marketTabs"),
+        dateInput: document.getElementById("dateInput"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        liveBadge: document.getElementById("liveBadge"),
+        heroTradeMeta: document.getElementById("heroTradeMeta"),
+        sectorList: document.getElementById("sectorList"),
+        sectorListMessage: document.getElementById("sectorListMessage"),
+        horizonTabs: document.getElementById("horizonTabs"),
+        detailTitle: document.getElementById("detailTitle"),
+        detailTradeDate: document.getElementById("detailTradeDate"),
+        detailContainer: document.getElementById("detailContainer"),
+        detailMessage: document.getElementById("detailMessage"),
+        stockContainer: document.getElementById("stockContainer"),
+        stockMessage: document.getElementById("stockMessage"),
+        newsList: document.getElementById("newsList"),
+        newsMessage: document.getElementById("newsMessage"),
+        footerMeta: document.getElementById("footerMeta"),
+        toast: document.getElementById("globalToast"),
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function apiUrl(path, params = {}) {
+        const base = `${apiBasePath}${path}`;
+        const url = new URL(base, window.location.origin);
+        Object.entries(params).forEach(([k, v]) => {
+          if (v !== undefined && v !== null && v !== "") {
+            url.searchParams.set(k, String(v));
+          }
+        });
+        return `${url.pathname}${url.search}`;
+      }
+
+      function toFiniteNumber(value) {
+        const n = Number(value);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function relativeAge(iso) {
+        if (!iso) return "-";
+        const ms = Date.now() - new Date(iso).getTime();
+        if (!Number.isFinite(ms) || ms < 0) return "";
+        const seconds = Math.floor(ms / 1000);
+        if (seconds <= 0) return "";
+        if (seconds < 60) return `${seconds} 秒前`;
+        const minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return `${minutes} 分钟前`;
+        return `${Math.floor(minutes / 60)} 小时前`;
+      }
+
+      async function requestJson(url, options = {}) {
+        const resp = await fetch(url, {
+          headers: { Accept: "application/json" },
+          ...options,
+        });
+        if (!resp.ok) {
+          const text = await resp.text();
+          throw new Error(text || `HTTP ${resp.status}`);
+        }
+        return resp.json();
+      }
+
+      async function requestWithCache(key, url, ttlMs = DEFAULT_TTL_MS, force = false) {
+        const now = Date.now();
+        const hit = state.cache.get(key);
+        if (!force && hit && now - hit.at < ttlMs) {
+          return hit.value;
+        }
+        const value = await requestJson(url);
+        state.cache.set(key, { value, at: now });
+        return value;
+      }
+
+      function showToast(message, type = "") {
+        dom.toast.textContent = message;
+        dom.toast.className = `toast show ${type}`;
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(() => {
+          dom.toast.className = "toast";
+        }, 2600);
+      }
+
+      function setLoading(key, value) {
+        state.loading[key] = value;
+      }
+
+      function setError(key, value) {
+        state.error[key] = value || "";
+      }
+
+      function getActiveSector() {
+        if (!state.activeSectorId) return null;
+        return state.marketSectors.find((item) => item.sector_id === state.activeSectorId) || null;
+      }
+
+      function getSectorGroups() {
+        const rows = Array.isArray(state.marketSectors) ? [...state.marketSectors] : [];
+        const shortTop = rows
+          .sort((a, b) => Number(a?.short_term_rank || 9999) - Number(b?.short_term_rank || 9999))
+          .slice(0, 5);
+        const longTop = [...rows]
+          .sort((a, b) => Number(a?.long_term_rank || 9999) - Number(b?.long_term_rank || 9999))
+          .slice(0, 5);
+        return { shortTop, longTop };
+      }
+
+      function ensureActiveSector() {
+        const groups = getSectorGroups();
+        const preferred = state.sectorHorizonTab === "long" ? groups.longTop : groups.shortTop;
+        if (!preferred.length) {
+          state.activeSectorId = null;
+          return;
+        }
+        const exists = preferred.some((item) => item.sector_id === state.activeSectorId);
+        if (!exists) {
+          state.activeSectorId = preferred[0].sector_id;
+        }
+      }
+
+      function actionText(value) {
+        if (value === "可买入" || value === "可持有" || value === "可卖出") return value;
+        return "可持有";
+      }
+
+
+      function tagClass(value) {
+        if (value === "可买入") return "trade-trade";
+        if (value === "可卖出") return "trade-avoid";
+        return "trade-watch";
+      }
+
+      function marketLabel(market) {
+        if (market === "A") return "A股";
+        if (market === "HK") return "HK";
+        if (market === "US") return "US";
+        return market || "-";
+      }
+
+      function sentimentClass(value) {
+        if (value === "positive") return "sent-positive";
+        if (value === "negative") return "sent-negative";
+        return "sent-neutral";
+      }
+
+      function sentimentText(value) {
+        if (value === "positive") return "正向";
+        if (value === "negative") return "负向";
+        return "中性";
+      }
+
+      function dedupeNewsItems(items) {
+        if (!Array.isArray(items)) return [];
+        const seen = new Set();
+        const out = [];
+        items.forEach((item) => {
+          const source = String(item?.source || "").trim().toLowerCase();
+          const title = String(item?.title || "").trim().toLowerCase().replace(/\s+/g, " ");
+          const url = String(item?.url || "").trim().toLowerCase().replace(/\/+$/, "");
+          const day = String(item?.published_at || "").slice(0, 10);
+          const key = `${source}|${url || title}|${day}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          out.push(item);
+        });
+        return out;
+      }
+
+      function pickSectorFields(item) {
+        return {
+          sector_id: String(item?.sector_id || ""),
+          sector_name: String(item?.sector_name || ""),
+          short_term_rank: Number(item?.short_term_rank || 9999),
+          long_term_rank: Number(item?.long_term_rank || 9999),
+          short_tag: String(item?.short_tag || "可持有"),
+          long_tag: String(item?.long_tag || "可持有"),
+          return_1w: toFiniteNumber(item?.return_1w),
+          return_1m: toFiniteNumber(item?.return_1m),
+          selection_reasons: Array.isArray(item?.selection_reasons) ? item.selection_reasons : [],
+          news_reasons: Array.isArray(item?.news_reasons) ? item.news_reasons : [],
+        };
+      }
+
+      function signalClass(label) {
+        if (label === "短线买点" || label === "中长线买点") return "signal-buy";
+        if (label === "减仓" || label === "卖点") return "signal-sell";
+        return "signal-watch";
+      }
+
+      function returnClass(value) {
+        const n = toFiniteNumber(value);
+        if (n === null) return "return-flat";
+        if (n > 0.01) return "return-up";
+        if (n < -0.01) return "return-down";
+        return "return-flat";
+      }
+
+      function returnText(value) {
+        const n = toFiniteNumber(value);
+        if (n === null) return "-";
+        return `${n >= 0 ? "+" : ""}${n.toFixed(2)}%`;
+      }
+
+      function stockSeries(points) {
+        if (!Array.isArray(points) || !points.length) return [];
+        return points
+          .map((item) => toFiniteNumber(item?.close))
+          .filter((v) => v !== null);
+      }
+
+      function professionalSectorReason(text) {
+        const raw = String(text || "").trim();
+        if (!raw) return "行业结构总体稳定，风险暴露可控，具备持续跟踪价值。";
+        const map = [
+          [/趋势强度\(F1\)贡献高/, "价格结构与方向延续性较好，短中周期一致性较强。"],
+          [/资金活跃度\(F2\)提升/, "资金参与度提升，流动性条件改善，执行环境更友好。"],
+          [/结构广度\(F3\)扩张/, "板块内部扩散增强，单一标的集中风险下降。"],
+          [/结构广度\(F3\)扩散/, "板块内部扩散增强，单一标的集中风险下降。"],
+          [/基本面景气\(F4\)支撑/, "基本面预期较稳，对当前估值形成有效支撑。"],
+          [/风险惩罚\(F5\)受控/, "波动与回撤压力处于可管理区间。"],
+          [/短期景气度较强/, "短周期趋势与资金面协同增强，具备轮动交易价值。"],
+          [/长期景气度较强/, "中期趋势与结构扩散相互验证，具备持续配置价值。"],
+          [/近窗内缺少高相关高质量消息/, "短期增量催化有限，建议继续跟踪后续事件。"],
+        ];
+        for (const [pattern, replacement] of map) {
+          if (pattern.test(raw)) return replacement;
+        }
+        return raw.replace(/\(.*?\)/g, "").replace(/F\d/g, "").replace(/\s+/g, " ").trim();
+      }
+
+      function professionalStockView(stock) {
+        const label = stock?.signal_label || "观察";
+        if (label === "短线买点") return "短线结构活跃，可关注流动性与节奏匹配后的战术机会。";
+        if (label === "中长线买点") return "趋势与基本面匹配度较高，适合中期持续跟踪。";
+        if (label === "减仓") return "边际动能转弱，建议先控制仓位并等待再确认。";
+        if (label === "卖点") return "风险收益比明显走弱，应优先执行风控。";
+        return "当前以观察为主，等待更明确的方向信号。";
+      }
+
+      function seriesFromTrendPoints(points) {
+        if (!Array.isArray(points) || !points.length) return [];
+        return points
+          .map((item) => toFiniteNumber(item?.index_close))
+          .filter((value) => value !== null);
+      }
+
+      function normalizeSeries(values) {
+        if (!values.length) return [];
+        if (values.length === 1) return [values[0], values[0]];
+        return values;
+      }
+
+      function sanitizeTrendPoints(points) {
+        if (!Array.isArray(points) || !points.length) return [];
+        const cleaned = points
+          .map((item) => {
+            const indexClose = toFiniteNumber(item?.index_close);
+            const change = toFiniteNumber(item?.change_pct_from_start);
+            if (indexClose === null) return null;
+            return {
+              trade_date: String(item?.trade_date || ""),
+              index_close: indexClose,
+              change_pct_from_start: change ?? 0,
+            };
+          })
+          .filter(Boolean);
+        return cleaned;
+      }
+
+      function buildSparklineSvg(values, width = 300, height = 44) {
+        const normalized = normalizeSeries(values.filter((item) => Number.isFinite(item)));
+        if (!normalized.length) {
+          return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="无趋势数据"><line x1="0" y1="${height / 2}" x2="${width}" y2="${height / 2}" stroke="#4669a6" stroke-dasharray="3 3" /></svg>`;
+        }
+
+        const min = Math.min(...normalized);
+        const max = Math.max(...normalized);
+        const span = max - min || 1;
+        const stepX = width / Math.max(normalized.length - 1, 1);
+        const coords = normalized.map((v, i) => {
+          const x = i * stepX;
+          const y = height - ((v - min) / span) * (height - 6) - 3;
+          return [x, y];
+        });
+
+        const first = normalized[0];
+        const last = normalized[normalized.length - 1];
+        const color = last >= first ? "#39d9b8" : "#f07f7f";
+        const polyline = coords.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+        const area = `0,${height} ${polyline} ${width},${height}`;
+        const lastCoord = coords[coords.length - 1];
+
+        return `
+          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="行业趋势微型图">
+            <polyline points="${area}" fill="${color === "#39d9b8" ? "rgba(57,217,184,0.16)" : "rgba(240,127,127,0.15)"}" stroke="none"></polyline>
+            <polyline points="${polyline}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <circle cx="${lastCoord[0].toFixed(2)}" cy="${lastCoord[1].toFixed(2)}" r="2.4" fill="${color}"></circle>
+          </svg>
+        `;
+      }
+
+      function buildTrendChartSvg(points, width = 860, height = 235) {
+        const normalized = sanitizeTrendPoints(points);
+        if (!normalized.length) {
+          return {
+            svg: `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="无趋势数据"><text x="24" y="120" fill="#9db0d8" font-size="13">当前区间暂无可用趋势数据</text></svg>`,
+            note: "数据源暂未返回有效历史序列。",
+          };
+        }
+
+        const values = normalized.map((p) => p.index_close);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const span = max - min || 1;
+
+        const left = 40;
+        const right = width - 18;
+        const top = 14;
+        const bottom = height - 22;
+        const stepX = (right - left) / Math.max(normalized.length - 1, 1);
+
+        function yPos(value) {
+          return top + (1 - (value - min) / span) * (bottom - top);
+        }
+
+        const sectorLine = normalized
+          .map((point, idx) => {
+            const x = left + idx * stepX;
+            const y = yPos(point.index_close);
+            return `${x.toFixed(2)},${y.toFixed(2)}`;
+          })
+          .join(" ");
+
+        const sectorPoints = sectorLine.split(" ");
+        const area = `${left},${bottom} ${sectorLine} ${right},${bottom}`;
+        const lastXY = sectorPoints[sectorPoints.length - 1].split(",");
+        const firstDate = normalized[0].trade_date || "-";
+        const lastDate = normalized[normalized.length - 1].trade_date || "-";
+        const snapshotMode = normalized.length === 1;
+
+        const grid = [0, 1, 2, 3].map((n) => {
+          const y = top + n * ((bottom - top) / 3);
+          return `<line x1="${left}" y1="${y.toFixed(2)}" x2="${right}" y2="${y.toFixed(2)}" stroke="#355081" stroke-width="1" />`;
+        }).join("");
+
+        const xAxisLabels = `
+          <text x="${left}" y="${height - 6}" fill="#9db0d8" font-size="11">${escapeHtml(firstDate)}</text>
+          <text x="${right}" y="${height - 6}" fill="#9db0d8" font-size="11" text-anchor="end">${escapeHtml(lastDate)}</text>
+        `;
+
+        const svg = `
+          <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="近 ${TREND_LOOKBACK_DAYS} 日行业趋势图">
+            ${grid}
+            <polyline points="${area}" fill="rgba(90,163,255,0.17)" stroke="none"></polyline>
+            <polyline points="${sectorLine}" fill="none" stroke="#5aa3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <circle cx="${lastXY[0]}" cy="${lastXY[1]}" r="3" fill="#5aa3ff"></circle>
+            ${xAxisLabels}
+          </svg>
+        `;
+
+        const note = snapshotMode
+          ? "当前仅有单个交易日数据，已进行可视化补齐以便观察。"
+          : `已展示该行业最近 ${Math.min(normalized.length, TREND_LOOKBACK_DAYS)} 个交易日的指数变化。`;
+
+        return { svg, note };
+      }
+
+      function renderMarketTabs() {
+        const markets = ["A", "HK", "US"];
+        dom.marketTabs.innerHTML = "";
+        markets.forEach((market) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `market-btn ${market === state.activeMarket ? "active" : ""}`;
+          btn.textContent = marketLabel(market);
+          btn.setAttribute("aria-pressed", market === state.activeMarket ? "true" : "false");
+          btn.onclick = () => handleMarketChange(market);
+          dom.marketTabs.appendChild(btn);
+        });
+      }
+
+      function renderHorizonTabs() {
+        const tabs = [
+          { key: "short", label: "短期景气度" },
+          { key: "long", label: "长期景气度" },
+        ];
+        dom.horizonTabs.innerHTML = "";
+        tabs.forEach((tab) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `horizon-btn ${state.sectorHorizonTab === tab.key ? "active" : ""}`;
+          btn.textContent = tab.label;
+          btn.setAttribute("aria-pressed", state.sectorHorizonTab === tab.key ? "true" : "false");
+          btn.onclick = async () => {
+            if (state.sectorHorizonTab === tab.key) return;
+            state.sectorHorizonTab = tab.key;
+            ensureActiveSector();
+            renderAll();
+            await loadSectorRelated({ silent: true });
+          };
+          dom.horizonTabs.appendChild(btn);
+        });
+      }
+
+      function renderSectorList() {
+        if (state.loading.sectors && !state.marketSectors.length) {
+          dom.sectorList.innerHTML = new Array(5)
+            .fill("")
+            .map(() => '<div class="skeleton skeleton-row"></div>')
+            .join("");
+          dom.sectorListMessage.textContent = "";
+          return;
+        }
+
+        if (!state.marketSectors.length) {
+          dom.sectorList.innerHTML = "";
+          dom.sectorListMessage.textContent = "所选日期暂无行业数据。";
+          return;
+        }
+
+        const groups = getSectorGroups();
+        const sectors = state.sectorHorizonTab === "long" ? groups.longTop : groups.shortTop;
+        dom.sectorList.innerHTML = sectors
+          .map((sector) => {
+            const trendPoints = state.sectorTrends.get(sector.sector_id) || [];
+            const values = seriesFromTrendPoints(trendPoints);
+            const svg = buildSparklineSvg(values);
+            const active = sector.sector_id === state.activeSectorId ? "active" : "";
+            return `
+              <button type="button" class="sector-card ${active}" data-sector-id="${escapeHtml(sector.sector_id)}">
+                <div class="sector-top">
+                  <span class="sector-name">${escapeHtml(sector.sector_name)}</span>
+                  <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                    <span class="trade-pill tag-short ${tagClass(sector.short_tag)}">短期${escapeHtml(actionText(sector.short_tag))}</span>
+                    <span class="trade-pill tag-long ${tagClass(sector.long_tag)}">长期${escapeHtml(actionText(sector.long_tag))}</span>
+                  </span>
+                </div>
+                <div class="sparkline-wrap">${svg}</div>
+                <div class="trend-caption">
+                  <span>近 ${TREND_LOOKBACK_DAYS} 天指数</span>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+
+        dom.sectorList.querySelectorAll(".sector-card").forEach((node) => {
+          node.addEventListener("click", () => {
+            const sectorId = node.getAttribute("data-sector-id");
+            if (sectorId) {
+              handleSectorSelect(sectorId);
+            }
+          });
+        });
+
+        if (state.error.sectors) {
+          dom.sectorListMessage.className = "panel-message error";
+          dom.sectorListMessage.innerHTML = `行业加载失败：${escapeHtml(state.error.sectors)}<button type="button" class="retry-btn" id="retrySectorList">重试</button>`;
+          const retry = document.getElementById("retrySectorList");
+          if (retry) retry.onclick = () => loadSectorsAndTrends();
+        } else {
+          dom.sectorListMessage.className = "panel-message";
+          dom.sectorListMessage.textContent = state.error.trends
+            ? `趋势数据提示：${state.error.trends}`
+            : `当前展示${state.sectorHorizonTab === "long" ? "长期景气度" : "短期景气度"} Top5 板块。`;
+        }
+      }
+
+      function renderDetail() {
+        const sector = getActiveSector();
+
+        if (!sector) {
+          dom.detailTitle.textContent = "行业详情";
+          dom.detailContainer.innerHTML = '<div class="panel-message">请选择行业以查看趋势与研判。</div>';
+          return;
+        }
+
+        dom.detailTitle.textContent = `${sector.sector_name}`;
+
+        const trendPoints = state.sectorTrends.get(sector.sector_id) || [];
+        const chartPayload = buildTrendChartSvg(trendPoints);
+
+        const reasonsRaw = [...(sector.selection_reasons || []), ...(sector.news_reasons || [])].slice(0, 4);
+        const reasons = reasonsRaw.length
+          ? reasonsRaw.map((text) => `<li>${escapeHtml(professionalSectorReason(text))}</li>`).join("")
+          : `<li>${escapeHtml(professionalSectorReason(""))}</li>`;
+
+        dom.detailContainer.innerHTML = `
+          <div class="detail-metrics">
+            <div class="detail-metric">
+              <div class="name">近1周涨幅</div>
+              <div class="val"><span class="return-badge ${returnClass(sector.return_1w)}">${returnText(sector.return_1w)}</span></div>
+            </div>
+            <div class="detail-metric">
+              <div class="name">近1个月涨幅</div>
+              <div class="val"><span class="return-badge ${returnClass(sector.return_1m)}">${returnText(sector.return_1m)}</span></div>
+            </div>
+            <div class="detail-metric">
+              <div class="name">短期策略</div>
+              <div class="val"><span class="trade-pill ${tagClass(sector.short_tag)}">${escapeHtml(actionText(sector.short_tag))}</span></div>
+            </div>
+            <div class="detail-metric">
+              <div class="name">长期策略</div>
+              <div class="val"><span class="trade-pill ${tagClass(sector.long_tag)}">${escapeHtml(actionText(sector.long_tag))}</span></div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            ${chartPayload.svg}
+            <div class="chart-legend">
+              <div class="legend-group">
+                <span class="legend-token"><i class="legend-line main"></i>板块指数</span>
+              </div>
+              <div class="chart-note">${escapeHtml(chartPayload.note)}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="subtle" style="margin-bottom:6px;">行业研判摘要</div>
+            <ul class="reason-list">${reasons}</ul>
+          </div>
+        `;
+
+        if (state.error.trends) {
+          dom.detailMessage.className = "panel-message error";
+          dom.detailMessage.textContent = `趋势请求异常：${state.error.trends}`;
+        } else {
+          dom.detailMessage.className = "panel-message";
+          dom.detailMessage.textContent = "";
+        }
+      }
+
+      function renderStocks() {
+        if (state.loading.stocks && !state.sectorStocks.length) {
+          dom.stockContainer.innerHTML = new Array(4)
+            .fill("")
+            .map(() => '<div class="skeleton skeleton-row"></div>')
+            .join("");
+          return;
+        }
+
+        if (!state.sectorStocks.length) {
+          dom.stockContainer.innerHTML = '<div class="panel-message">当前行业暂无可用个股信号。</div>';
+          return;
+        }
+
+        const rows = state.sectorStocks
+          .map(
+            (stock) => `
+              <tr>
+                <td>
+                  <div class="mono">${escapeHtml(stock.symbol || "-")}</div>
+                  <div class="subtle">${escapeHtml(stock.name || "-")}</div>
+                  <div class="stock-mini">${buildSparklineSvg(stockSeries(stock.trend_points || []), 148, 38)}</div>
+                </td>
+                <td><span class="signal-pill ${signalClass(stock.signal_label)}">${escapeHtml(stock.signal_label || "观察")}</span></td>
+                <td><span class="return-badge ${returnClass(stock.return_1w)}">${returnText(stock.return_1w)}</span></td>
+                <td><span class="return-badge ${returnClass(stock.return_1m)}">${returnText(stock.return_1m)}</span></td>
+                <td>${escapeHtml(professionalStockView(stock))}</td>
+              </tr>
+            `
+          )
+          .join("");
+
+        dom.stockContainer.innerHTML = `
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>标的</th>
+                <th>信号</th>
+                <th>近1周</th>
+                <th>近1月</th>
+                <th>解读</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        if (state.error.stocks) {
+          dom.stockMessage.className = "panel-message error";
+          dom.stockMessage.innerHTML = `个股加载失败：${escapeHtml(state.error.stocks)}<button type="button" class="retry-btn" id="retryStocks">重试</button>`;
+          const retry = document.getElementById("retryStocks");
+          if (retry) retry.onclick = () => loadStocks();
+        } else {
+          dom.stockMessage.className = "panel-message";
+          dom.stockMessage.textContent = "";
+        }
+      }
+
+      function renderNews() {
+        if (state.loading.news && !state.sectorNews.length) {
+          dom.newsList.innerHTML = new Array(3)
+            .fill("")
+            .map(() => '<div class="skeleton skeleton-row"></div>')
+            .join("");
+          return;
+        }
+
+        if (!state.sectorNews.length) {
+          dom.newsList.innerHTML = "";
+          dom.newsMessage.className = "panel-message";
+          dom.newsMessage.textContent = "当前行业暂无相关资讯。";
+          return;
+        }
+
+        dom.newsList.innerHTML = state.sectorNews
+          .map(
+            (item) => `
+              <article class="news-item">
+                <h4><a href="${escapeHtml(item.url || "#")}" target="_blank" rel="noreferrer">${escapeHtml(item.title || "-")}</a></h4>
+                <div class="news-meta">
+                  <span>${escapeHtml(item.source || "-")}</span>
+                  <span>${escapeHtml(item.published_at || "-")}</span>
+                  <span class="sentiment-pill ${sentimentClass(item.sentiment)}">${sentimentText(item.sentiment)}</span>
+                </div>
+                <div class="news-summary">${escapeHtml(item.summary || "-")}</div>
+              </article>
+            `
+          )
+          .join("");
+
+        if (state.error.news) {
+          dom.newsMessage.className = "panel-message error";
+          dom.newsMessage.innerHTML = `资讯加载失败：${escapeHtml(state.error.news)}<button type="button" class="retry-btn" id="retryNews">重试</button>`;
+          const retry = document.getElementById("retryNews");
+          if (retry) retry.onclick = () => loadNews();
+        } else {
+          dom.newsMessage.className = "panel-message";
+          dom.newsMessage.textContent = "";
+        }
+      }
+
+      function renderHeaderMeta() {
+        const effectiveText = state.effectiveTradeDate || "-";
+        dom.heroTradeMeta.textContent = `交易日 ${effectiveText}`;
+
+        const refreshed = state.lastUpdatedAt ? relativeAge(state.lastUpdatedAt) : "";
+        if (refreshed) {
+          dom.liveBadge.style.display = "inline-flex";
+          dom.liveBadge.innerHTML = `<i class="live-dot"></i>实时 ${escapeHtml(refreshed)}`;
+        } else {
+          dom.liveBadge.style.display = "none";
+        }
+        dom.refreshBtn.disabled = state.loading.refresh || state.refreshLocked;
+        if (state.refreshLocked && !state.loading.refresh) {
+          dom.refreshBtn.textContent = "已是最新";
+        } else if (!state.loading.refresh) {
+          dom.refreshBtn.textContent = "同步最新数据";
+        }
+
+        const parts = [
+          state.asOfDate ? `快照 ${state.asOfDate}` : "",
+          refreshed ? `前端刷新 ${refreshed}` : "",
+        ].filter(Boolean);
+        dom.footerMeta.textContent = parts.length ? parts.join(" | ") : "更新时间：-";
+      }
+
+      function renderAll() {
+        renderMarketTabs();
+        renderHorizonTabs();
+        renderSectorList();
+        renderDetail();
+        renderStocks();
+        renderNews();
+        renderHeaderMeta();
+      }
+
+      async function loadTradingDate({ force = false } = {}) {
+        try {
+          const payload = await requestWithCache(
+            `trading:${state.activeMarket}:${state.activeDate}`,
+            apiUrl("/meta/trading-date", { market: state.activeMarket, date: state.activeDate }),
+            15000,
+            force
+          );
+          state.effectiveTradeDate = payload.effective_trade_date || state.effectiveTradeDate;
+          state.marketTimezone = payload.market_timezone || "";
+          state.marketLocalDate = payload.market_local_date || "";
+          state.queryIsTradeDay = Boolean(payload.is_query_trade_day);
+          state.usedPreviousTradeDay = Boolean(payload.used_previous_trade_day);
+          state.refreshLocked = Boolean(payload.has_strategy_snapshot);
+          state.refreshLockReason = state.refreshLocked ? "latest_trade_day_already_refreshed" : "";
+        } catch {
+          // optional endpoint failures should not block UX
+          state.refreshLocked = false;
+          state.refreshLockReason = "";
+          state.marketTimezone = "";
+          state.marketLocalDate = "";
+          state.queryIsTradeDay = false;
+          state.usedPreviousTradeDay = false;
+        }
+      }
+
+      async function loadSectors({ silent = false, force = false } = {}) {
+        setLoading("sectors", true);
+        setError("sectors", "");
+        renderAll();
+
+        try {
+          const payload = await requestWithCache(
+            `sectors:${state.activeMarket}:${state.activeDate}`,
+            apiUrl(`/markets/${state.activeMarket}/sectors/top`, { date: state.activeDate, limit: SECTOR_LIST_LIMIT }),
+            DEFAULT_TTL_MS,
+            force
+          );
+          state.marketSectors = (payload.sectors || []).map(pickSectorFields);
+          state.effectiveTradeDate = payload.effective_trade_date || state.effectiveTradeDate;
+          ensureActiveSector();
+        } catch (error) {
+          setError("sectors", error.message || "行业接口异常");
+          if (!silent) {
+            showToast(`行业加载失败：${error.message || "未知错误"}`, "error");
+          }
+        } finally {
+          setLoading("sectors", false);
+          state.lastUpdatedAt = new Date().toISOString();
+          renderAll();
+        }
+      }
+
+      async function loadTrends({ silent = false, force = false } = {}) {
+        setLoading("trends", true);
+        setError("trends", "");
+
+        try {
+          const limit = Math.max(state.marketSectors.length, SECTOR_LIST_LIMIT);
+          const payload = await requestWithCache(
+            `trends:${state.activeMarket}:${state.activeDate}:${limit}:${TREND_LOOKBACK_DAYS}`,
+            apiUrl(`/markets/${state.activeMarket}/sectors/top/trends`, {
+              date: state.activeDate,
+              limit,
+              lookback_days: TREND_LOOKBACK_DAYS,
+            }),
+            DEFAULT_TTL_MS,
+            force
+          );
+
+          const next = new Map();
+          (payload.sectors || []).forEach((item) => {
+            next.set(item.sector_id, item.trend_points || []);
+          });
+          state.sectorTrends = next;
+          if (payload.effective_trade_date) {
+            state.effectiveTradeDate = payload.effective_trade_date;
+          }
+        } catch (error) {
+          setError("trends", error.message || "趋势接口异常");
+          if (!silent) {
+            showToast(`趋势加载异常：${error.message || "未知错误"}`, "error");
+          }
+        } finally {
+          setLoading("trends", false);
+          state.lastUpdatedAt = new Date().toISOString();
+          renderAll();
+        }
+      }
+
+      async function loadSectorsAndTrends({ silent = false, force = false } = {}) {
+        await loadSectors({ silent, force });
+        await loadTrends({ silent, force });
+      }
+
+      async function loadStocks({ silent = false, force = false } = {}) {
+        if (!state.activeSectorId) {
+          state.sectorStocks = [];
+          renderAll();
+          return;
+        }
+
+        setLoading("stocks", true);
+        setError("stocks", "");
+        renderAll();
+
+        try {
+          const payload = await requestWithCache(
+            `stocks:${state.activeMarket}:${state.activeDate}:${state.activeSectorId}`,
+            apiUrl(`/markets/${state.activeMarket}/sectors/${state.activeSectorId}/stocks/top`, { date: state.activeDate }),
+            DEFAULT_TTL_MS,
+            force
+          );
+          state.sectorStocks = payload.stocks || [];
+          if (payload.effective_trade_date) {
+            state.effectiveTradeDate = payload.effective_trade_date;
+          }
+        } catch (error) {
+          setError("stocks", error.message || "个股接口异常");
+          if (!silent) {
+            showToast(`个股加载失败：${error.message || "未知错误"}`, "error");
+          }
+        } finally {
+          setLoading("stocks", false);
+          state.lastUpdatedAt = new Date().toISOString();
+          renderAll();
+        }
+      }
+
+      async function loadNews({ silent = false, force = false } = {}) {
+        if (!state.activeSectorId) {
+          state.sectorNews = [];
+          renderAll();
+          return;
+        }
+
+        setLoading("news", true);
+        setError("news", "");
+        renderAll();
+
+        try {
+          const payload = await requestWithCache(
+            `news:${state.activeMarket}:${state.activeDate}:${state.activeSectorId}`,
+            apiUrl(`/markets/${state.activeMarket}/sectors/${state.activeSectorId}/news`, {
+              date: state.activeDate,
+              limit: 10,
+            }),
+            DEFAULT_TTL_MS,
+            force
+          );
+          state.sectorNews = dedupeNewsItems(payload.news || []);
+          if (payload.effective_trade_date) {
+            state.effectiveTradeDate = payload.effective_trade_date;
+          }
+        } catch (error) {
+          setError("news", error.message || "资讯接口异常");
+          if (!silent) {
+            showToast(`资讯加载失败：${error.message || "未知错误"}`, "error");
+          }
+        } finally {
+          setLoading("news", false);
+          state.lastUpdatedAt = new Date().toISOString();
+          renderAll();
+        }
+      }
+
+      async function loadSectorRelated({ silent = false, force = false } = {}) {
+        await Promise.all([
+          loadStocks({ silent, force }),
+          loadNews({ silent, force }),
+        ]);
+      }
+
+      async function refreshLiveData() {
+        if (document.hidden || state.loading.refresh) return;
+        state.cache.clear();
+        await Promise.all([
+          loadSectorsAndTrends({ silent: true, force: true }),
+          loadTradingDate({ force: true }),
+        ]);
+        await loadSectorRelated({ silent: true, force: true });
+      }
+
+      function startRealtimePolling() {
+        window.clearInterval(state.realtimeTimer);
+        state.realtimeTimer = window.setInterval(() => {
+          refreshLiveData().catch(() => {
+            // 静默轮询失败时不打断当前页面
+          });
+        }, REALTIME_POLL_MS);
+      }
+
+      async function handleSectorSelect(sectorId) {
+        if (!sectorId || sectorId === state.activeSectorId) return;
+        state.activeSectorId = sectorId;
+        renderAll();
+        await loadSectorRelated();
+      }
+
+      async function handleMarketChange(nextMarket) {
+        if (!nextMarket || nextMarket === state.activeMarket) return;
+        state.activeMarket = nextMarket;
+        state.activeSectorId = null;
+        state.sectorStocks = [];
+        state.sectorNews = [];
+        state.sectorTrends = new Map();
+        state.refreshLocked = false;
+        state.refreshLockReason = "";
+        state.cache.clear();
+        renderAll();
+
+        await Promise.all([
+          loadSectorsAndTrends({ force: true }),
+          loadTradingDate({ force: true }),
+        ]);
+        await loadSectorRelated({ force: true });
+      }
+
+      async function handleDateChange() {
+        const nextDate = dom.dateInput.value;
+        if (!nextDate || nextDate === state.activeDate) return;
+        state.activeDate = nextDate;
+        state.activeSectorId = null;
+        state.sectorStocks = [];
+        state.sectorNews = [];
+        state.sectorTrends = new Map();
+        state.refreshLocked = false;
+        state.refreshLockReason = "";
+        state.cache.clear();
+        renderAll();
+
+        await Promise.all([
+          loadSectorsAndTrends({ force: true }),
+          loadTradingDate({ force: true }),
+        ]);
+        await loadSectorRelated({ force: true });
+      }
+
+      async function handleRefresh() {
+        if (state.loading.refresh || state.refreshLocked) return;
+        try {
+          setLoading("refresh", true);
+          dom.refreshBtn.textContent = "提交任务";
+
+          const startPayload = await requestJson(
+            apiUrl("/refresh/daily/async", { market: state.activeMarket, date: state.activeDate }),
+            { method: "POST" }
+          );
+          const jobId = startPayload.job_id;
+          dom.refreshBtn.textContent = "同步中";
+
+          while (true) {
+            await new Promise((resolve) => setTimeout(resolve, REFRESH_JOB_POLL_MS));
+            const statusPayload = await requestJson(apiUrl(`/refresh/jobs/${jobId}`));
+            if (statusPayload.status === "running") {
+              continue;
+            }
+            if (statusPayload.status !== "success") {
+              throw new Error(statusPayload.error || "刷新任务失败");
+            }
+
+            state.cache.clear();
+            await Promise.all([
+              loadSectorsAndTrends({ force: true }),
+              loadTradingDate({ force: true }),
+            ]);
+            await loadSectorRelated({ force: true });
+
+            const marketResult = (statusPayload.result?.markets || {})[state.activeMarket] || {};
+            if (marketResult?.skipped) {
+              showToast("最新交易日策略已存在，本次未重复拉取与计算。", "success");
+            } else {
+              showToast("同步完成，已更新最新策略结果。", "success");
+            }
+            break;
+          }
+        } catch (error) {
+          showToast(`同步失败：${error.message || "未知错误"}`, "error");
+        } finally {
+          setLoading("refresh", false);
+          renderHeaderMeta();
+        }
+      }
+
+      async function initialize() {
+        dom.dateInput.value = state.activeDate;
+        renderAll();
+
+        await Promise.all([
+          loadSectorsAndTrends({ force: true }),
+          loadTradingDate({ force: true }),
+        ]);
+        await loadSectorRelated({ force: true });
+
+        startRealtimePolling();
+      }
+
+      dom.dateInput.addEventListener("change", handleDateChange);
+      dom.refreshBtn.addEventListener("click", handleRefresh);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          refreshLiveData().catch(() => {
+            // ignore
+          });
+        }
+      });
+
+      initialize().catch((error) => {
+        showToast(`初始化失败：${error.message || "未知错误"}`, "error");
+      });
+    </script>
+  </body>
+</html>

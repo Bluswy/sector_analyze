@@ -1,0 +1,1 @@
+"""Sector Analyze application package."""

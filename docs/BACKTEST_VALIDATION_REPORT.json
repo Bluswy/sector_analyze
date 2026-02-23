@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-02-20T15:12:43.190771",
+  "market": "A",
+  "range": {
+    "start_date": "2024-02-14",
+    "end_date": "2026-02-13"
+  },
+  "dataset": {
+    "n_sectors": 8,
+    "n_symbols": 40,
+    "n_price_rows": 26388,
+    "n_trade_dates": 487
+  },
+  "cost_model_bps": {
+    "commission_bps": 3.0,
+    "slippage_bps": 5.0,
+    "stamp_tax_sell_bps": 10.0
+  },
+  "api_validation": {
+    "tushare_a": {
+      "trade_cal": {
+        "ok": true,
+        "detail": 31
+      },
+      "ths_index_A": {
+        "ok": true,
+        "detail": 1236
+      },
+      "ths_member_882001.TI": {
+        "ok": true,
+        "detail": 187
+      },
+      "daily_000153.SZ": {
+        "ok": true,
+        "detail": 18
+      },
+      "daily_basic_000153.SZ": {
+        "ok": true,
+        "detail": 18
+      },
+      "summary_ok": true,
+      "trade_cal_rows": 31,
+      "ths_index_rows": 1236
+    },
+    "longport_hk_us": {
+      "trading_days_hk": {
+        "ok": true,
+        "detail": 7
+      },
+      "trading_days_us": {
+        "ok": true,
+        "detail": 10
+      },
+      "history_candles_700_HK": {
+        "ok": true,
+        "detail": {
+          "rows": 5,
+          "forward": false
+        }
+      },
+      "history_candles_AAPL_US": {
+        "ok": true,
+        "detail": {
+          "rows": 5,
+          "forward": false
+        }
+      },
+      "calc_indexes_hk_us": {
+        "ok": true,
+        "detail": 2
+      },
+      "summary_ok": true,
+      "hk_trading_days_rows": 7,
+      "us_trading_days_rows": 10,
+      "hk_candle_rows": 5,
+      "us_candle_rows": 5
+    },
+    "notes": [
+      "LongPort candle probe uses forward=False to ensure recent completed daily bars are returned for US symbols.",
+      "LongPort supplemental check updated at 2026-02-20T15:25:18.394291"
+    ]
+  },
+  "parameter_search": {
+    "blend_grid": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "in_sample_cum_return": {
+      "0.3": 0.20089102325783426,
+      "0.5": 0.23753961312647864,
+      "0.7": 0.23515888837961274
+    },
+    "best_blend_short": 0.5,
+    "best_blend_long": 0.5,
+    "split_date": "2025-02-20"
+  },
+  "backtest_results": {
+    "candidates": {
+      "0.3": {
+        "metrics_full_period": {
+          "cum_return": 0.6795610890614348,
+          "ann_return": 0.3084833326324301,
+          "ann_vol": 0.22359307869444092,
+          "sharpe": 1.3154782157442089,
+          "max_drawdown": -0.2338179564516163,
+          "win_rate": 0.5802469135802469,
+          "daily_mean": 0.0011671897786258636,
+          "daily_std": 0.014085040026209172,
+          "avg_turnover": 0.2810150891632373,
+          "avg_cost": 0.00036429080932784636,
+          "n_days": 486
+        }
+      },
+      "0.5": {
+        "metrics_full_period": {
+          "cum_return": 0.7447334223142354,
+          "ann_return": 0.3345689142396313,
+          "ann_vol": 0.22401860229459702,
+          "sharpe": 1.401623036128597,
+          "max_drawdown": -0.22223605775360977,
+          "win_rate": 0.5823045267489712,
+          "daily_mean": 0.0012459906091168167,
+          "daily_std": 0.014111845493423503,
+          "avg_turnover": 0.27617969821673527,
+          "avg_cost": 0.0003580048010973937,
+          "n_days": 486
+        }
+      },
+      "0.7": {
+        "metrics_full_period": {
+          "cum_return": 0.7426655711697592,
+          "ann_return": 0.3337485259770183,
+          "ann_vol": 0.22426385546699387,
+          "sharpe": 1.397562352548049,
+          "max_drawdown": -0.21458766841042687,
+          "win_rate": 0.5823045267489712,
+          "daily_mean": 0.0012437409580870935,
+          "daily_std": 0.014127294991099973,
+          "avg_turnover": 0.2768381344307271,
+          "avg_cost": 0.000358860768175583,
+          "n_days": 486
+        }
+      }
+    },
+    "selected_full_period": {
+      "cum_return": 0.7447334223142354,
+      "ann_return": 0.3345689142396313,
+      "ann_vol": 0.22401860229459702,
+      "sharpe": 1.401623036128597,
+      "max_drawdown": -0.22223605775360977,
+      "win_rate": 0.5823045267489712,
+      "daily_mean": 0.0012459906091168167,
+      "daily_std": 0.014111845493423503,
+      "avg_turnover": 0.27617969821673527,
+      "avg_cost": 0.0003580048010973937,
+      "n_days": 486
+    },
+    "selected_oos": {
+      "cum_return": 0.40984046393989537,
+      "ann_return": 0.42789010777815073,
+      "ann_vol": 0.18115496223082056,
+      "sharpe": 2.059791498968545,
+      "max_drawdown": -0.1236500150033667,
+      "win_rate": 0.6090534979423868,
+      "daily_mean": 0.0014807200444405238,
+      "daily_std": 0.011411689972096425,
+      "n_days": 243
+    },
+    "rolling_oos_walk_forward": {
+      "cum_return": 0.4106646148115789,
+      "ann_return": 0.4484980302708699,
+      "ann_vol": 0.18273651341310887,
+      "sharpe": 2.122133758145621,
+      "max_drawdown": -0.1254438990081408,
+      "win_rate": 0.6111111111111112,
+      "daily_mean": 0.0015388544601578906,
+      "daily_std": 0.011511318331954878,
+      "n_days": 234
+    },
+    "benchmark_equal_weight": {
+      "cum_return": 0.6467439698177886,
+      "ann_return": 0.2951636141212992,
+      "ann_vol": 0.21539250243545904,
+      "sharpe": 1.309738732359821,
+      "max_drawdown": -0.19485322243686187,
+      "win_rate": 0.5864197530864198,
+      "daily_mean": 0.0011194758059509039,
+      "daily_std": 0.013568452278859494
+    }
+  }
+}

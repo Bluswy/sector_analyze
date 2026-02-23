@@ -1,0 +1,78 @@
+version: 2
+notes:
+  - config.example.yaml is committed template
+  - config.local.yaml is required runtime override
+  - refresh endpoint updates only latest effective trade day by market
+
+constraints:
+  credentials:
+    secrets_must_not_be_placeholder: true
+  data_source:
+    use_akshare_must_be_false: true
+    hk_us_fundamental_mode_allowed: [neutralized]
+  strategy:
+    trend:
+      ma_windows_len: 3
+      short_ma_windows_len: 2
+      min_history_days_range: [30, 500]
+      t_weights_sum: 1.0
+      score_blend_sum: 1.0
+    trend_labels:
+      must_satisfy: down_threshold < up_threshold
+    sector_score:
+      weights_abs_sum: 1.0
+      f5_must_be_non_positive: true
+    sector_factor_components:
+      each_component_weights_sum: 1.0
+    stock_score:
+      weights_abs_sum: 1.0
+      s5_must_be_non_positive: true
+    stock_factor_components:
+      each_component_weights_sum: 1.0
+    signals:
+      labels_order: short_buy_min > long_buy_min > watch_min > reduce_min
+      valuation_quantile_max_range: [0, 1]
+      short_term:
+        sector_top_pct_max_range: [0, 1]
+        rumor_penalty_quantile_max_range: [0, 1]
+      long_term:
+        sector_top_pct_max_range: [0, 1]
+    regime:
+      thresholds_order: rotation_min < trend_min
+      score_weights_sum: 1.0
+    v2:
+      candidate_top_m_range: [1, 200]
+      entry_top_n_must_be_lte_candidate_top_m: true
+      top_default_limit_range: [1, 20]
+      hot_weights_sum: 1.0
+      strength_weights_abs_sum: 1.0
+      strength_f5_must_be_non_positive: true
+      confirm_weights_sum: 1.0
+      maturity_weights_sum: 1.0
+      risk_weights_sum: 1.0
+      crowd_base_plus_span_sum: 1.0
+      gate_base_plus_span_sum: 1.0
+      mom_base_plus_span_sum: 1.0
+      exit_need_conditions_range: [1, 4]
+    news_f6:
+      relevance_min_range: [0, 1]
+      quality_min_range: [0, 1]
+      per_sector_max_news_range: [1, 10]
+      source_weight_range: [0, 1]
+  refresh:
+    lookback_days_range: [130, 500]
+    max_sectors_range: [0, 2000]
+    max_symbols_per_sector_range: [5, 100]
+    use_synthetic_fallback_must_be_false: true
+  storage:
+    sqlite_path_required: true
+  api:
+    auth_mode_allowed: [internal_none]
+  dashboard:
+    top_sector_limit_range: [1, 20]
+    top_stock_limit_range: [1, 20]
+    sector_news_limit_range: [1, 10]
+  news_sources:
+    request_timeout_sec_range: [1, 60]
+    max_items_per_source_range: [10, 500]
+    sec_user_agent_required: true

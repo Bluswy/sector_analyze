@@ -1,0 +1,291 @@
+app:
+  env: dev
+  timezone: Asia/Shanghai
+  log_level: INFO
+
+credentials:
+  tushare:
+    token: "YOUR_TUSHARE_TOKEN"
+  longport:
+    app_key: "YOUR_LONGPORT_APP_KEY"
+    app_secret: "YOUR_LONGPORT_APP_SECRET"
+    access_token: "YOUR_LONGPORT_ACCESS_TOKEN"
+
+data_source:
+  use_akshare: false
+  price_primary: tushare
+  price_secondary: longport
+  hk_us_fundamental_mode: neutralized
+
+market:
+  trade_calendar:
+    a: tushare.trade_cal
+    hk: tushare.hk_tradecal
+    us: tushare.us_tradecal
+  liquidity_filter:
+    a_amount_p20_min: 0
+    hk_turnover_20d_min: 0
+    us_turnover_20d_min: 0
+  universe_files:
+    a: data/exports/sector_lists/A_ths_index_all_for_analysis.csv
+
+strategy:
+  trend:
+    ma_windows: [20, 30, 60]
+    short_ma_windows: [5, 10]
+    min_history_days: 85
+    slope_lookback: 5
+    short_slope_lookback: 3
+    align_window: 10
+    adx_window: 14
+    bb_window: 20
+    short_bb_window: 10
+    bb_change_lookback: 20
+    short_bb_change_lookback: 10
+    cross_lookback: 5
+    short_cross_lookback: 5
+    cross_decay: 0.8
+    short_ret_excess_window: 5
+    long_ret_excess_window: 20
+    t_weights:
+      t1: 0.25
+      t2: 0.20
+      t3: 0.20
+      t4: 0.20
+      t5: 0.15
+    score_blend:
+      short_term: 0.50
+      long_term: 0.50
+    trend_gate:
+      ret20_excess_threshold: 0.0
+      penalty_if_negative: 0.7
+
+  sector_score:
+    weights:
+      f1: 0.24
+      f2: 0.16
+      f3: 0.15
+      f4: 0.20
+      f5: -0.10
+      f6: 0.15
+
+  stock_score:
+    weights:
+      s1: 0.30
+      s2: 0.20
+      s3: 0.25
+      s4: 0.15
+      s5: -0.10
+
+  sector_factor_components:
+    f2:
+      turnover_weight: 0.40
+      amount_growth_weight: 0.40
+      cap_flow_weight: 0.20
+    f3:
+      up_ratio_weight: 0.30
+      above_ma20_weight: 0.25
+      above_ma60_weight: 0.25
+      near_high_weight: 0.20
+    f4:
+      roe_weight: 0.30
+      revenue_yoy_weight: 0.25
+      netprofit_yoy_weight: 0.25
+      gross_margin_weight: 0.20
+    f5:
+      vol20_weight: 0.50
+      drawdown_weight: 0.35
+      downside_skew_weight: 0.15
+
+  stock_factor_components:
+    s1:
+      ret5_excess_weight: 0.40
+      ret20_excess_weight: 0.30
+      ret60_excess_weight: 0.20
+      alpha_accel_weight: 0.10
+    s2:
+      volume_ratio_weight: 0.40
+      turnover_rate_weight: 0.35
+      amount_trend_weight: 0.25
+    s3:
+      revenue_yoy_weight: 0.30
+      netprofit_yoy_weight: 0.30
+      roe_weight: 0.25
+      gross_margin_minus_debt_weight: 0.15
+    s4:
+      pe_penalty_weight: 0.65
+      pb_penalty_weight: 0.35
+    s5:
+      vol20_weight: 0.55
+      drawdown_weight: 0.35
+      downside_skew_weight: 0.10
+
+  trend_labels:
+    up_threshold: 0.15
+    down_threshold: -0.15
+
+  signals:
+    short_term:
+      need_rules_hit: 4
+      volume_ratio_min: 1.2
+      sector_top_pct_max: 0.20
+      trend_positive_min_count: 2
+      relative_strength_window_days: 5
+      require_f6_positive: true
+      rumor_penalty_quantile_max: 0.50
+    long_term:
+      need_rules_hit: 4
+      valuation_quantile_max: 0.9
+      sector_top_pct_max: 0.30
+      trend_positive_min_count: 3
+      require_price_ma_bullish: true
+      require_revenue_profit_positive: true
+      require_roe_positive: true
+      require_f6_positive: true
+    labels:
+      short_buy_min: 80
+      long_buy_min: 75
+      watch_min: 60
+      reduce_min: 45
+
+  news_f6:
+    enabled: true
+    lookback_days: 7
+    decay_tau_hours: 36
+    relevance_min: 0.04
+    quality_min: 0.08
+    per_sector_max_news: 10
+    score_weights:
+      impact_1d: 0.55
+      impact_3d: 0.25
+      impact_7d: 0.10
+      buzz: 0.10
+      disagreement: -0.10
+      rumor_penalty: -0.10
+    source_weight:
+      exchange: 1.0
+      regulatory: 1.0
+      rss_major: 0.7
+      rss_other: 0.5
+
+  sector_selection:
+    min_symbols_per_sector: 1
+    trend_gate_min_count: 3
+    trend_gate_fail_penalty: 0.75
+    align_ratio_min_short: 0.55
+    align_ratio_min_long: 0.60
+    adx_min: 23
+    bb_expand_min: 0.0
+    crowding_penalty_weight: 0.15
+    crowding_warn_threshold: 0.85
+    crowding_hard_stop_threshold: 0.92
+    crowding_hard_stop_penalty: 0.70
+    entry_rank_pct: 0.20
+    breadth_min: 0.55
+    flow_min: 0.50
+
+  regime:
+    enabled: true
+    rotation_speed_cap: 1.0
+    turbulence_score_penalty: 0.90
+    score_delta_lookback: 5
+    require_score_delta_positive: true
+    score_delta_penalty: 0.90
+    score_weights:
+      trend_strength: 0.35
+      breadth: 0.25
+      vol_inv: 0.20
+      rot_inv: 0.20
+    thresholds:
+      trend_min: 0.62
+      rotation_min: 0.42
+    blend_by_state:
+      trend:
+        short_term: 0.65
+        long_term: 0.35
+      rotation:
+        short_term: 0.50
+        long_term: 0.50
+      turbulence:
+        short_term: 0.30
+        long_term: 0.70
+
+  v2:
+    candidate_top_m: 15
+    entry_top_n: 8
+    entry_min: -0.2
+    top_default_limit: 10
+    composite_entry_weight: 0.4
+    confirmation_coef: 1.2
+    confirmation_bias: 0.5
+    regime_sigmoid_k: 16.0
+    regime_trend_center: 0.62
+    regime_turb_center: 0.42
+    hot_f2_weight: 0.55
+    hot_f6_weight: 0.25
+    hot_confirm_weight: 0.20
+    strength_weights:
+      f1: 0.30
+      f2: 0.18
+      f3: 0.18
+      f4: 0.20
+      f6: 0.14
+      f5: -0.10
+    entry_weights:
+      confirm_excess_slope: 0.45
+      confirm_f3_slope: 0.35
+      confirm_f2_consistency: 0.20
+      maturity_dist_high: 0.60
+      maturity_trend_age: 0.40
+      risk_f5: 0.65
+      risk_crowding: 0.35
+      maturity_penalty: 0.70
+    soft_penalty:
+      crowd_center: 0.88
+      crowd_sigmoid_k: 12.0
+      crowd_base: 0.70
+      crowd_span: 0.30
+      gate_base: 0.85
+      gate_span: 0.15
+      mom_sigmoid_k: 8.0
+      mom_base: 0.85
+      mom_span: 0.15
+    exit:
+      enabled: true
+      need_conditions: 2
+      entry_trigger: -0.3
+      crowding_delta_threshold: 0.10
+
+storage:
+  sqlite_path: data/sector_monitor.db
+
+refresh:
+  enabled_markets: [A, HK, US]
+  lookback_days: 220
+  max_sectors: 0         # 0 means no cap, try all sectors available from provider
+  max_symbols_per_sector: 20
+  parallel_workers: 6
+  use_synthetic_fallback: false
+
+news_sources:
+  enable_exchange_scrapers: true
+  request_timeout_sec: 12
+  max_items_per_source: 120
+  sec_user_agent: "sector-analyze/1.0 (contact: support@example.com)"
+  rss_feeds:
+    - "https://news.google.com/rss/search?q=A%E8%82%A1+%E6%9D%BF%E5%9D%97"
+    - "https://news.google.com/rss/search?q=Hong+Kong+stocks+sector"
+    - "https://news.google.com/rss/search?q=US+stocks+sector"
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  base_path: /api/v1
+  auth_mode: internal_none
+
+dashboard:
+  enabled: true
+  default_market: A
+  top_sector_limit: 10
+  top_stock_limit: 5
+  sector_news_limit: 10
